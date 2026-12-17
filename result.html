@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Successful</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Registration Successful!</h1>
+        <p>Your details have been submitted successfully.</p>
+    </div>
+
+    <div class="result-details" id="resultDetails"></div>
+
+    <div class="button-group">
+        <button class="submit-btn" onclick="window.print()">
+            Print Details
+        </button>
+
+        <button class="reset-btn" onclick="window.location.href='index.html'">
+            Back
+        </button>
+    </div>
+</div>
+
+<script>
+    const details = JSON.parse(sessionStorage.getItem("registrationDetails"));
+
+    const container = document.getElementById("resultDetails");
+
+    if (details) {
+        const fields = [
+            ["Name", details.name],
+            ["Date of Birth", details.dob],
+            ["Gender", details.gender],
+            ["Email", details.email],
+            ["Phone Number", details.phone],
+            ["Branch", details.branch],
+            ["Course", details.course],
+            ["Address", details.address]
+        ];
+
+        fields.forEach(([label, value]) => {
+            const p = document.createElement("p");
+            const strong = document.createElement("strong");
+
+            strong.textContent = label + ": ";
+            p.appendChild(strong);
+            p.appendChild(document.createTextNode(value));
+
+            container.appendChild(p);
+        });
+    } else {
+        container.textContent = "No registration details found.";
+    }
+</script>
+
+</body>
+</html>
